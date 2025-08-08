@@ -1,0 +1,141 @@
+.tree-node-container {
+  width: 100%;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  color: #cccccc;
+
+  &:hover, &.is-hovered {
+    background-color: #2a2d2e;
+  }
+
+  &:active {
+    background-color: #094771;
+  }
+
+  .expand-icon, .expand-spacer {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 2px;
+
+    svg {
+      width: 12px;
+      height: 12px;
+      color: #cccccc;
+
+      path {
+        fill: currentColor;
+      }
+    }
+  }
+
+  .file-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 16px;
+      height: 16px;
+
+      .icon {
+        width: 16px;
+        height: 16px;
+      }
+
+      path {}
+    }
+
+    &.project-icon svg path {
+      fill: #519aba;
+    }
+
+    &.folder-icon svg path {
+      fill: #dcb67a;
+    }
+  }
+
+  .node-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    line-height: 22px;
+    color: #cccccc;
+  }
+
+  .delete-button {
+    width: 25px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 4px;
+    border-radius: 2px;
+    color: #cccccc;
+
+    &:hover {
+      background-color: #3c3c3c;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+
+      path {
+        fill: currentColor;
+      }
+    }
+  }
+}
+
+.children {
+  width: 100%;
+}
+
+.tree-node {
+  .node-name {
+    &[data-extension="js"],
+    &[data-extension="jsx"] {
+      color: #f7df1e;
+    }
+
+    &[data-extension="ts"],
+    &[data-extension="tsx"] {
+      color: #519aba;
+    }
+
+    &[data-extension="css"],
+    &[data-extension="scss"] {
+      color: #42a5f5;
+    }
+
+    &[data-extension="html"] {
+      color: #e34c26;
+    }
+
+    &[data-extension="json"] {
+      color: #cbcb41;
+    }
+
+    &[data-extension="md"] {
+      color: #519aba;
+    }
+  }
+}
